@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "368604204814",
+    "project_id": "califnco-waterstore",
+    "storage_bucket": "califnco-waterstore.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:368604204814:android:3036c9cc75658ae85a515f",
+        "android_client_info": {
+          "package_name": "com.ganesh.califnco_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAYtyQIo3Z9Sg9lNoEbMgdpTHbwnpd2Lig"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
