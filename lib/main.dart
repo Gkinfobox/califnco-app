@@ -47,18 +47,30 @@ class AuthGate extends StatelessWidget {
         return StreamBuilder<AppUser?>(
           stream: auth.userStream(user.uid),
           builder: (context, s) {
-            if (!s.hasData) {
+            if (s.hasError) {
+              return Scaffold(body: Center(child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Text('Error: ${s.error}'))));
+            }
+            if (s.connectionState == ConnectionState.waiting) {
               return const Scaffold(body: Center(child: CircularProgressIndicator()));
             }
-            final u = s.data!;
+            final u = s.data;
+            if (u == null) {
+              return Scaffold(body: Center(child: Column(
+                  mainAxisSize: MainAxisSize.min, children: [
+                const Text('Profile not found'),
+                const SizedBox(height: 12),
+                OutlinedButton(onPressed: () => auth.logout(), child: const Text('Logout')),
+              ])));
+            }
             if (u.role == 'dealer') {
               return u.status == 'active'
                   ? const DealerHomeScreen()
                   : PendingScreen(rejected: u.status == 'rejected');
             }
             if (u.role == 'customer') return const HomeScreen();
-            return const Scaffold(
-                body: Center(child: Text('Admins use the web admin panel.')));
+            return const Scaffold(body: Center(child: Text('Admins use the web admin panel.')));
           },
         );
       },
